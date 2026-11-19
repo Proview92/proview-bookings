@@ -2555,7 +2555,7 @@ async function authSubmit(ev){ev&&ev.preventDefault();const e=$('#lgEmail').valu
  return false}
 A.cloudSignIn=()=>authSubmit();
 A.cloudSignUp=()=>{AUTHMODE='signup';showLogin()};
-A.cloudReset=async(el,ev)=>{ev&&ev.preventDefault();const e=$('#lgEmail').value.trim();if(!e){authNote('Enter your email first, then press “Forgot password?”.');$('#lgEmail').focus();return}try{await CLOUD.ad.reset(e);authNote('Password reset email sent to '+e+'. Open the link in it to choose a new password.','ok')}catch(err){authNote(authErr(err))}};
+A.cloudReset=async(el,ev)=>{ev&&ev.preventDefault();const e=$('#lgEmail').value.trim();if(!e){authNote('Enter your email first, then press “Forgot password?”.');$('#lgEmail').focus();return}try{await CLOUD.ad.reset(e);authNote('Password reset email sent to '+e+'. Open the link in it to choose a new password. Your password is the same on all Proview sites.','ok')}catch(err){authNote(authErr(err))}};
 A.cloudSignOut=()=>A.logout();
 A.cloudConnect=()=>{const url=$('#ccUrl').value.trim().replace(/\/$/,''),key=$('#ccKey').value.trim(),venue=slug($('#ccVenue').value.trim()||S.venue.name);if(!/^https:\/\/.+\.supabase\.co$/.test(url)){toast('Paste the Project URL from Supabase (https://…supabase.co)');return}if(key.length<40){toast('Paste the anon public key from Supabase');return}localStorage.setItem('proview-cloud',JSON.stringify({url,anonKey:key,venue}));sessionStorage.removeItem('proview-offline-only');location.reload()};
 A.cloudDisconnect=()=>ask('Stop syncing on this device? Your data stays in the cloud and on this device.',()=>{localStorage.removeItem('proview-cloud');location.reload()},'Disconnect');
